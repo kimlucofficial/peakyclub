@@ -8,6 +8,7 @@ const cfg = require('./config');
 const store = require('./store');
 const { runSetup, productOverwrites } = require('./setup');
 const post = require('./post');
+const clone = require('./clone');
 
 const { DISCORD_TOKEN, CLIENT_ID, GUILD_ID } = process.env;
 if (!DISCORD_TOKEN || !CLIENT_ID || !GUILD_ID) {
@@ -163,7 +164,7 @@ const commands = [
 
   new SlashCommandBuilder().setName('da-mua')
     .setDescription('Xem sản phẩm bạn đã mua và cấp hiện tại')
-].map((c) => c.toJSON()).concat(post.command);
+].map((c) => c.toJSON()).concat(post.command, clone.command);
 
 async function registerCommands() {
   const rest = new REST().setToken(DISCORD_TOKEN);
@@ -502,6 +503,8 @@ client.on(Events.InteractionCreate, async (i) => {
   if (!i.inGuild() || i.guildId !== GUILD_ID) return;
 
   try {
+    if (i.isAutocomplete() && i.commandName === 'clone') return clone.autocomplete(i);
+
     if (i.isAutocomplete()) {
       const q = slugify(String(i.options.getFocused() || ''));
       const choices = Object.entries(data().products)
@@ -509,6 +512,11 @@ client.on(Events.InteractionCreate, async (i) => {
         .slice(0, 25)
         .map(([id, p]) => ({ name: `${p.name} (${cfg.tierLabels[p.tier]})`.slice(0, 100), value: id }));
       return i.respond(choices);
+    }
+
+    if (i.isChatInputCommand() && i.commandName === 'clone') {
+      if (!isAdmin(i.member)) return i.reply({ content: 'Chỉ Administrator mới dùng được lệnh này.', ...EPHEMERAL });
+      return clone.handleCommand(i);
     }
 
     if (i.isChatInputCommand() && i.commandName === 'dang') {

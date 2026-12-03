@@ -170,5 +170,73 @@ module.exports = {
     { id: 'other',   label: 'Vấn đề khác',       emoji: '📩', style: 'Secondary' }
   ],
 
-  ticketCooldownMs: 30_000
+  ticketCooldownMs: 30_000,
+
+  // ---------- STYLE TÊN KHI /clone ----------
+  //   {e}    = emoji (giữ emoji cũ nếu có, không thì lấy theo từ khóa, không thì dùng mặc định)
+  //   {name} = chữ thường, nối bằng gạch ngang (kiểu kênh chat)
+  //   {Name} = giữ nguyên hoa thường
+  //   {NAME} = viết hoa toàn bộ
+  cloneStyle: {
+    keepOriginalEmoji: true,
+    templates: {
+      category: '「{e}」{NAME}',
+      text:     '{e}┃{name}',
+      voice:    '{e}┃{Name}',
+      role:     '{e} {Name}'
+    },
+    // Emoji mặc định khi tên không có emoji và không khớp từ khóa nào. Để '' nếu không muốn emoji.
+    fallback: {
+      category: '✦', text: '💬', announcement: '📢', forum: '🗂️',
+      voice: '🔊', stage: '🎙️', role: ''
+    },
+    // Từ khóa (không dấu, chữ thường) → emoji. Dòng trên được ưu tiên hơn dòng dưới.
+    keywords: [
+      ['founder|owner|chu server|sang lap', '👑'],
+      ['admin|quan tri', '🛡️'],
+      ['mod|moderator|kiem duyet', '🔰'],
+      ['support|helper|ho tro', '🛠️'],
+      ['dev|developer|lap trinh', '💻'],
+      ['staff|ban quan ly', '🔒'],
+      ['legend|huyen thoai', '🔱'],
+      ['diamond|kim cuong', '💎'],
+      ['platinum|bach kim', '💠'],
+      ['gold|vang', '🥇'],
+      ['silver|hang bac', '🥈'],
+      ['bronze|hang dong', '🥉'],
+      ['vip', '⭐'],
+      ['donate|donator|ung ho', '💖'],
+      ['booster|boost', '🚀'],
+      ['partner|doi tac', '🤝'],
+      ['police|cong an|canh sat|lspd|pd', '🚓'],
+      ['ems|bac si|y te|benh vien', '🚑'],
+      ['mechanic|co khi|sua xe', '🔧'],
+      ['gang|bang dang', '🔫'],
+      ['whitelist|wl|dang ky', '📝'],
+      ['nguoi choi|player|citizen|cu dan|member|thanh vien', '🎮'],
+      ['bot', '🤖'],
+      ['thong bao|announce|news|tin tuc', '📢'],
+      ['thong tin|info|gioi thieu', '📌'],
+      ['luat|noi quy|rule', '📜'],
+      ['chao mung|welcome|tam biet|goodbye', '👋'],
+      ['xac minh|verify', '✅'],
+      ['ticket', '🎫'],
+      ['log|nhat ky', '📋'],
+      ['su kien|event', '🎉'],
+      ['giveaway|qua tang', '🎁'],
+      ['cap nhat|update|changelog', '🔄'],
+      ['de xuat|gop y|suggest', '💡'],
+      ['bao loi|bug', '🐞'],
+      ['to cao|report|khieu nai', '🚨'],
+      ['hinh anh|media|screenshot', '📸'],
+      ['clip|video|stream|livestream', '🎬'],
+      ['nhac|music', '🎵'],
+      ['shop|store|cua hang|bang gia', '🛒'],
+      ['huong dan|guide|faq|hoi dap', '📘'],
+      ['lenh|command', '⌨️'],
+      ['chat|tro chuyen|chung|general', '💬'],
+      ['phong cho|afk', '💤'],
+      ['phong|voice|room', '🔊']
+    ]
+  }
 };

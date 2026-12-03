@@ -105,6 +105,46 @@ Sửa xong chạy lại `/setup`.
 
 **Lưu ý khi đổi tên kênh trong config:** bot nhớ kênh theo `key`, nên đổi `name` thì kênh cũ được đổi tên, không tạo trùng. Đừng đổi `key`.
 
+## Chuyển server (`/clone`)
+
+Sao chép server cũ sang server mới: role, category, kênh, quyền từng kênh, emoji, sticker, icon, banner, cài đặt server. Tên role và kênh được đổi sang style thống nhất.
+
+### Chuẩn bị
+1. Mời bot vào **cả hai** server. Ở server mới, bot cần **Administrator** và role bot phải nằm **trên cùng**.
+2. Trong `.env`, đặt `GUILD_ID` = id **server mới** rồi khởi động lại bot.
+3. Muốn chép tin nhắn: Developer Portal → tab **Bot** → bật **Message Content Intent**.
+4. Server cũ bật Community thì bot tự bật Community cho server mới.
+
+### Các bước
+1. `/clone xem-truoc nguon:<server cũ>` — xem tên cũ → tên mới và cảnh báo. Bot gửi kèm file `doi-ten.json`.
+2. (Tuỳ chọn) Mở `doi-ten.json`, sửa giá trị `"moi"` của dòng nào muốn đặt tên khác.
+3. `/clone chay nguon:<server cũ> xac_nhan:XOA HET doi_ten:<file đã sửa>`
+   - Chỉ **chủ server mới** chạy được. Người chạy phải có Administrator ở server cũ.
+   - **Toàn bộ** role, kênh, emoji, sticker hiện có ở server mới sẽ bị xóa. Không hoàn tác được.
+   - Báo cáo được gửi vào tin nhắn riêng. Kênh đang gõ lệnh tự xóa sau 60 giây.
+   - Thêm `giu_nguyen_ten:True` nếu muốn giữ y hệt tên cũ.
+4. `/clone tin-nhan kenh:<kênh ở server cũ> so_luong:100` — chép tin nhắn của từng kênh bạn chọn (nội quy, thông báo…). Giữ tên và avatar người gửi, không ping ai.
+
+### Không chép được
+- Thành viên và role của họ. Người cũ vào server mới sẽ như người mới.
+- Quyền riêng cho từng người chưa vào server mới, quyền gắn với role của bot khác (mời lại bot đó rồi chỉnh tay).
+- Thread, nút bấm, link vanity, boost.
+- Icon role và banner nếu server mới chưa đủ boost cấp 2. Emoji vượt số chỗ của server mới.
+
+### Đổi style tên
+Chỉnh `cloneStyle` trong `src/config.js`: mẫu tên, emoji mặc định, bảng từ khóa → emoji. Mặc định:
+
+| Loại | Ví dụ |
+|---|---|
+| Category | `「📌」THÔNG TIN` |
+| Kênh chat | `📢┃thông-báo` |
+| Kênh voice | `🔊┃Phòng 1` |
+| Role | `🛡️ Admin`, `💎 Donate Kim Cương` |
+
+Tên đã có emoji thì giữ emoji cũ. Chữ kiểu lạ (`ᴀᴅᴍɪɴ`, `𝗚𝗢𝗟𝗗`) và ký tự trang trí (`━━`, `〔 〕`, `・`) được làm sạch.
+
+**Lưu ý với `/setup`:** sau khi clone, nếu chạy lại `/setup`, các kênh và role do store quản lý sẽ bị đổi về tên trong `config.js`. Dữ liệu sản phẩm và khách mua vẫn được giữ, id được tự chuyển sang server mới.
+
 ## Sao lưu
 
 Toàn bộ dữ liệu mua hàng nằm trong `data/store.json`. Nên tải file này về định kỳ.

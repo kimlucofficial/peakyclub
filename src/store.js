@@ -10,7 +10,8 @@ const empty = () => ({
   channels: {},   // key kênh -> id (do /setup ghi)
   roles: {},      // key role -> id
   products: {},   // productId -> { name, tier, roleId, channelId, createdAt }
-  purchases: {}   // userId -> [{ productId, at, by, note }]
+  purchases: {},  // userId -> [{ productId, at, by, note }]
+  clone: null     // ánh xạ id server cũ -> server mới, do /clone chay ghi
 });
 
 let data = empty();
