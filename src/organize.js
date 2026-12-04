@@ -268,15 +268,20 @@ async function applyChannels(guild, plan, staffIds, report) {
   }
   store.save();
 
-  // Một lệnh duy nhất cho tất cả, giữ quyền riêng của kênh (lockPermissions: false)
+  // Discord chỉ cho đổi category từng kênh một, nên chuyển kênh trước,
+  // giữ quyền riêng của kênh (lockPermissions: false)
+  for (const s of plan.sections) {
+    for (const ch of s.children) {
+      if (ch.parentId === s.category.id) continue;
+      await ch.setParent(s.category.id, { lockPermissions: false, reason: REASON });
+    }
+  }
+
+  // Sau đó xếp thứ tự tất cả bằng một lệnh
   const positions = [];
   plan.sections.forEach((s, ci) => {
     positions.push({ channel: s.category.id, position: ci });
-    s.children.forEach((ch, idx) => {
-      const entry = { channel: ch.id, position: idx };
-      if (ch.parentId !== s.category.id) { entry.parent = s.category.id; entry.lockPermissions = false; }
-      positions.push(entry);
-    });
+    s.children.forEach((ch, idx) => positions.push({ channel: ch.id, position: idx }));
   });
   await guild.channels.setPositions(positions);
   report.moved = plan.moved;
@@ -364,7 +369,7 @@ async function handleCommand(i) {
     await i.editReply(lines.join('\n') || 'Không có gì cần sắp xếp.');
   } catch (err) {
     console.error('[sap-xep]', err);
-    await i.editReply(`Sắp xếp bị lỗi: ${err.message}\nKiểm tra role bot đã nằm trên cùng chưa rồi chạy lại.`);
+    await i.editReply(`Sắp xếp bị lỗi: ${err.message}\nPhần đã làm được vẫn giữ nguyên. Chạy lại \`/sap-xep chay\` để làm tiếp.`);
   } finally {
     running = false;
   }
