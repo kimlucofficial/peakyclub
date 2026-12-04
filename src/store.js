@@ -11,7 +11,8 @@ const empty = () => ({
   roles: {},      // key role -> id
   products: {},   // productId -> { name, tier, roleId, channelId, createdAt }
   purchases: {},  // userId -> [{ productId, at, by, note }]
-  clone: null     // ánh xạ id server cũ -> server mới, do /clone chay ghi
+  clone: null,    // ánh xạ id server cũ -> server mới, do /clone chay ghi
+  layout: null    // role ngăn cách và category chuẩn, do /sap-xep ghi
 });
 
 let data = empty();

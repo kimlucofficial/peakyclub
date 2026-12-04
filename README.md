@@ -145,6 +145,38 @@ Tên đã có emoji thì giữ emoji cũ. Chữ kiểu lạ (`ᴀᴅᴍɪɴ`, `�
 
 **Lưu ý với `/setup`:** sau khi clone, nếu chạy lại `/setup`, các kênh và role do store quản lý sẽ bị đổi về tên trong `config.js`. Dữ liệu sản phẩm và khách mua vẫn được giữ, id được tự chuyển sang server mới.
 
+## Sắp xếp server (`/sap-xep`)
+
+Chia role theo nhóm có role ngăn cách, gom kênh vào đúng khu. **Không đổi tên kênh, không đổi quyền của kênh.**
+
+1. `/sap-xep xem-truoc` — xem kết quả trước, kèm file `sap-xep.txt` bản đầy đủ.
+2. `/sap-xep chay` — áp dụng. Chạy lại nhiều lần không tạo trùng.
+3. Muốn làm riêng một phần thì chọn `phan:Chỉ role` hoặc `phan:Chỉ kênh`.
+
+**Role**, từ trên xuống:
+
+```
+▸ ʙᴏᴛ ◂       các bot khác (để trên cùng cho bot không mất quyền)
+▸ ꜱᴛᴀꜰꜰ ◂     Founder → Admin → Dev → Mod → Support
+▸ ᴅᴏɴᴀᴛᴇ ◂    Legend → Diamond → Platinum → Gold → Silver → Bronze → VIP → Donate → Customer → Booster
+▸ ꜰᴀᴄᴛɪᴏɴ ◂   Công an, EMS, Cơ khí, Nhà Đài, Gang
+▸ ᴏᴛʜᴇʀ ◂     role không nhận ra nhóm
+▸ ᴘʟᴀʏᴇʀ ◂    Whitelist, Người chơi, Member
+```
+
+Role có quyền Admin, Ban, Kick, Timeout hoặc Xóa tin được xếp vào STAFF dù tên là gì. Nhóm không có role nào thì không tạo role ngăn cách.
+
+**Kênh**:
+- Các khu chuẩn: `「📌」THÔNG TIN`, `「💬」CỘNG ĐỒNG`, `「🎉」SỰ KIỆN`, các category khác của bạn (Gold, Diamond…), `「🔊」VOICE`, `「🔒」STAFF`, `「📋」LOG`.
+- Kênh chỉ staff thấy được chuyển vào STAFF. Kênh log được chuyển vào LOG.
+- Kênh không nhận ra thì giữ nguyên chỗ cũ.
+- Category Ticket và Tải xuống không bao giờ bị đụng tới.
+- Category bị chuyển hết kênh hoặc trùng khu (ví dụ "TIN TỨC" và "THÔNG TIN") sẽ được gộp rồi xóa.
+
+Đổi tên nhóm, từ khóa, tên category trong `organize` ở `src/config.js`.
+
+**Lưu ý:** `/setup` của store tự xếp lại role và kênh theo `config.js`. Chạy `/setup` xong thì chạy lại `/sap-xep chay`.
+
 ## Sao lưu
 
 Toàn bộ dữ liệu mua hàng nằm trong `data/store.json`. Nên tải file này về định kỳ.

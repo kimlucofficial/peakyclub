@@ -172,6 +172,57 @@ module.exports = {
 
   ticketCooldownMs: 30_000,
 
+  // ---------- /sap-xep ----------
+  // Từ khóa viết không dấu, chữ thường, ngăn bằng |
+  organize: {
+    separator: '▸ {label} ◂',
+    // Nhóm role từ trên xuống dưới. Role bot để trên cùng để không làm hỏng quyền của các bot khác.
+    roleGroups: [
+      { key: 'bot',     label: 'ʙᴏᴛ' },
+      {
+        key: 'staff', label: 'ꜱᴛᴀꜰꜰ',
+        // Thứ tự trong nhóm: dòng trên đứng trên
+        ranks: ['founder|owner|chu server|sang lap', 'co ?founder|dong sang lap', 'admin|quan tri', 'dev|developer|lap trinh',
+          'mod|moderator|kiem duyet', 'support|helper|ho tro', 'staff|ban quan ly']
+      },
+      {
+        key: 'donate', label: 'ᴅᴏɴᴀᴛᴇ',
+        ranks: ['legend|huyen thoai', 'diamond|kim cuong', 'platinum|bach kim', 'gold|vang', 'silver|hang bac',
+          'bronze|hang dong', 'vip', 'donate|donator|ung ho|supporter', 'partner|doi tac', 'customer|khach hang', 'booster|boost']
+      },
+      { key: 'faction', label: 'ꜰᴀᴄᴛɪᴏɴ', ranks: ['police|cong an|canh sat|lspd|pd', 'ems|bac si|y te', 'mechanic|co khi|sua xe', 'nha dai|phong vien|news', 'gang|bang dang'] },
+      { key: 'other',   label: 'ᴏᴛʜᴇʀ' },
+      { key: 'player',  label: 'ᴘʟᴀʏᴇʀ', ranks: ['whitelist|wl', 'nguoi choi|player|citizen|cu dan', 'member|thanh vien|verified|da xac minh'] }
+    ],
+    // Category chuẩn, theo thứ tự hiển thị. 'others' = các category khác của bạn (Gold, Diamond…) giữ nguyên ở giữa.
+    categories: [
+      {
+        key: 'info', name: '「📌」THÔNG TIN',
+        match: 'thong tin|info|thong bao|gioi thieu|chao mung|welcome|quan trong|important|tin tuc',
+        channels: ['chao mung|welcome', 'xac minh|verify', 'luat|noi quy|rule', 'thong bao|announce|news|tin tuc',
+          'cap nhat|update|changelog', 'huong dan|guide|faq|hoi dap', 'gioi thieu|info|thong tin', 'bang gia|shop|cua hang|store',
+          'lay role|roles?', 'ticket|ho tro|support', 'whitelist|dang ky', 'link|social|mang xa hoi']
+      },
+      {
+        key: 'community', name: '「💬」CỘNG ĐỒNG',
+        match: 'cong dong|community|chat|tro chuyen|general|giai tri|chung',
+        channels: ['chat|tro chuyen|chung|general', 'hinh anh|media|screenshot|anh dep', 'clip|video|stream|livestream', 'meme',
+          'nhac|music', 'de xuat|gop y|suggest', 'bao loi|bug|to cao|report|khieu nai', 'lenh|bot|command']
+      },
+      {
+        key: 'event', name: '「🎉」SỰ KIỆN',
+        match: 'su kien|event|giveaway',
+        channels: ['su kien|event', 'giveaway|qua tang', 'minigame|tournament|giai dau|thi dau']
+      },
+      { key: 'others' },
+      { key: 'voice', name: '「🔊」VOICE', match: 'voice|phong|thoai|am thanh', channels: [] },
+      { key: 'staff', name: '「🔒」STAFF', private: true, match: 'staff|quan ly|quan tri|admin|mod', channels: ['staff|admin|mod|quan ly|ban quan tri'] },
+      { key: 'log',   name: '「📋」LOG',   private: true, match: 'log|nhat ky', channels: ['log|nhat ky|audit'] }
+    ],
+    // Category không bao giờ bị đụng tới (ticket, tải xuống sản phẩm)
+    protectedCategories: 'ticket|tai xuong|download'
+  },
+
   // ---------- STYLE TÊN KHI /clone ----------
   //   {e}    = emoji (giữ emoji cũ nếu có, không thì lấy theo từ khóa, không thì dùng mặc định)
   //   {name} = chữ thường, nối bằng gạch ngang (kiểu kênh chat)

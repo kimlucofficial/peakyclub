@@ -9,6 +9,7 @@ const store = require('./store');
 const { runSetup, productOverwrites } = require('./setup');
 const post = require('./post');
 const clone = require('./clone');
+const organize = require('./organize');
 
 const { DISCORD_TOKEN, CLIENT_ID, GUILD_ID } = process.env;
 if (!DISCORD_TOKEN || !CLIENT_ID || !GUILD_ID) {
@@ -164,7 +165,7 @@ const commands = [
 
   new SlashCommandBuilder().setName('da-mua')
     .setDescription('Xem sản phẩm bạn đã mua và cấp hiện tại')
-].map((c) => c.toJSON()).concat(post.command, clone.command);
+].map((c) => c.toJSON()).concat(post.command, clone.command, organize.command);
 
 async function registerCommands() {
   const rest = new REST().setToken(DISCORD_TOKEN);
@@ -512,6 +513,11 @@ client.on(Events.InteractionCreate, async (i) => {
         .slice(0, 25)
         .map(([id, p]) => ({ name: `${p.name} (${cfg.tierLabels[p.tier]})`.slice(0, 100), value: id }));
       return i.respond(choices);
+    }
+
+    if (i.isChatInputCommand() && i.commandName === 'sap-xep') {
+      if (!isAdmin(i.member)) return i.reply({ content: 'Chỉ Administrator mới dùng được lệnh này.', ...EPHEMERAL });
+      return organize.handleCommand(i);
     }
 
     if (i.isChatInputCommand() && i.commandName === 'clone') {
